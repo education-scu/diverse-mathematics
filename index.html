@@ -321,6 +321,29 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   html{scroll-behavior:auto}
 }
 
+
+/* ===== Simulation captions + presets + Stories (upgrade round) ===== */
+.happen{font-size:.9rem;color:var(--muted);margin-top:.7rem;line-height:1.55;border-inline-start:3px solid var(--teal);padding-inline-start:.7rem}
+.happen b{color:var(--ink)}
+.preset-note{margin-top:.6rem;font-size:.86rem;color:var(--teal);font-weight:700;line-height:1.5}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:1rem;margin-top:1.1rem}
+.story-card{display:block;width:100%;text-align:start;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;padding:0;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease}
+.story-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.story-card .thumb{background:var(--surface-2)}
+.story-card .thumb svg{width:100%;height:auto;display:block}
+.story-card .pad{padding:.95rem 1.05rem 1.05rem}
+.story-card h3{margin:.15rem 0 .4rem;font-size:1.08rem;line-height:1.35}
+.story-card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.5}
+.story-card .go{display:inline-block;margin-top:.6rem;color:var(--teal);font-weight:700;font-size:.86rem}
+.comic{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:1rem 0 .4rem}
+.comic figure{margin:0;border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden;background:var(--surface-2)}
+.comic svg{width:100%;height:auto;display:block}
+.comic figcaption{font-size:.74rem;color:var(--muted);padding:.35rem .45rem;text-align:center;line-height:1.4;background:var(--surface)}
+.story-body p{line-height:1.8;margin:.85rem 0;font-size:1.0rem}
+.story-physics{background:var(--accent-soft);border-radius:var(--radius-s);padding:.95rem 1.05rem;line-height:1.65;margin-top:1rem}
+.story-physics h3{margin:0 0 .45rem;font-size:1.02rem}
+.story-takeaway{font-weight:700;font-size:1.04rem;margin-top:1.05rem;border-inline-start:4px solid var(--gold);padding-inline-start:.8rem;line-height:1.55}
+.story-takeaway span{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -334,6 +357,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visibl
     <nav class="main" aria-label="Main">
       <button data-go="home" data-i18n="navHome">Home</button>
       <button data-go="lectures" data-i18n="navLectures">Lectures</button>
+      <button data-go="stories" data-i18n="navStories">Stories</button>
       <button data-go="formulamap" data-i18n="navFormulas">Formula Map</button>
       <button data-go="oral" data-i18n="navOral">Oral Questions</button>
       <button data-go="about" data-i18n="navAbout">About</button>
@@ -396,6 +420,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visibl
       </button>
     </div>
 
+    <div class="feature">
+      <div>
+        <h3 data-i18n="storiesFeatureTitle">Stories and Background</h3>
+        <p data-i18n="storiesFeatureP">History you can picture: Hamilton carving quaternions into a bridge, Faraday the bookbinder's apprentice, Ibn Sahl beating Snell by six centuries. One illustrated story per lecture.</p>
+      </div>
+      <button class="btn" data-go="stories" data-i18n="storiesFeatureBtn">Read the stories</button>
+    </div>
     <h2 class="sec-title" data-i18n="howTitle">How This Course Works</h2>
     <div class="how">
       <div class="step">
@@ -420,7 +451,17 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visibl
     <div id="syllabus-body"></div>
   </section>
 
-  <!-- ============ LECTURE (filled by JS) ============ -->
+  <!-- ============ STORIES ============ -->
+<section class="view" id="view-stories">
+  <h1 class="screen-h" data-i18n="storiesTitle">Stories and Background</h1>
+  <p class="sec-sub" data-i18n="storiesSub">One true story for every lecture: the people, the places and the accidents behind the mathematics, each with the physics hiding inside it.</p>
+  <div class="story-grid" id="stories-body"></div>
+</section>
+
+<!-- ============ STORY (filled by JS) ============ -->
+<section class="view" id="view-story"></section>
+
+<!-- ============ LECTURE (filled by JS) ============ -->
   <section class="view" id="view-lecture"></section>
 
   <!-- ============ FORMULA MAP ============ -->
@@ -505,6 +546,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 <nav class="bottom" aria-label="Main navigation">
   <button data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span data-i18n="navHome">Home</span></button>
   <button data-go="lectures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-i18n="navLectures">Lectures</span></button>
+  <button data-go="stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7"/></svg><span data-i18n="navStories">Stories</span></button>
   <button data-go="formulamap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12"/><path d="M9 9h6M9 13h6"/></svg><span data-i18n="navFormulas">Formula Map</span></button>
   <button data-go="oral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg><span data-i18n="botOral">Oral</span></button>
   <button data-go="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor"/></svg><span data-i18n="navAbout">About</span></button>
@@ -1150,7 +1192,15 @@ en:{
   aboutLec:"About This Lecture", toolsUsed:"Tools from earlier lectures used here:", downloadPdf:"Download Lecture PDF",
   outcomesH:"Learning Outcomes", outcomesSub:"By the end of this lecture you should be able to:",
   keyFormulas:"Key Formulas", seeFm:"See this lecture in the full Formula Map",
-  whatNotice:"What to notice:", pause:"Pause", resume:"Resume", reset:"Reset", openLecture:"Open lecture"
+  whatNotice:"What to notice:", pause:"Pause", resume:"Resume", reset:"Reset", openLecture:"Open lecture",
+  navStories:"Stories", storiesTitle:"Stories and Background",
+  storiesSub:"One true story for every lecture: the people, the places and the accidents behind the mathematics, each with the physics hiding inside it.",
+  storiesFeatureTitle:"Stories and Background",
+  storiesFeatureP:"History you can picture: Hamilton carving quaternions into a bridge, Faraday the bookbinder's apprentice, Ibn Sahl beating Snell by six centuries. One illustrated story per lecture.",
+  storiesFeatureBtn:"Read the stories",
+  storyPhysics:"The physics and mathematics inside the story",
+  storyTakeaway:"Takeaway", backStories:"All stories", readStory:"Read the story",
+  presetBtn:"Lecture example", whatHappen:"What is happening:"
 },
 ar:{
   brandSub:"قسم الفيزياء · جامعة قناة السويس",
@@ -1200,8 +1250,217 @@ ar:{
   aboutLec:"عن هذه المحاضرة", toolsUsed:"أدوات من المحاضرات السابقة مستخدمة هنا:", downloadPdf:"حمّل ملف المحاضرة PDF",
   outcomesH:"نتائج التعلم", outcomesSub:"بنهاية هذه المحاضرة يجب أن تكون قادراً على:",
   keyFormulas:"المعادلات الأساسية", seeFm:"شاهد هذه المحاضرة في خريطة المعادلات الكاملة",
-  whatNotice:"ما الذي تلاحظه:", pause:"إيقاف مؤقت", resume:"استئناف", reset:"إعادة ضبط", openLecture:"افتح المحاضرة"
+  whatNotice:"ما الذي تلاحظه:", pause:"إيقاف مؤقت", resume:"استئناف", reset:"إعادة ضبط", openLecture:"افتح المحاضرة",
+  navStories:"قصص ومعلومات", storiesTitle:"قصص ومعلومات",
+  storiesSub:"قصة حقيقية واحدة لكل محاضرة: الناس والأماكن والصدف وراء الرياضيات، وفي كل قصة الفيزياء المختبئة داخلها.",
+  storiesFeatureTitle:"قصص ومعلومات",
+  storiesFeatureP:"تاريخ يتصوّر: هاملتون ينحت الكواتيرنيونات في جسر، وفاراداي صبي المجلّد، وابن سهل يسبق سنيل بستة قرون. قصة مصوّرة واحدة لكل محاضرة.",
+  storiesFeatureBtn:"اقرأ القصص",
+  storyPhysics:"الفيزياء والرياضيات داخل القصة",
+  storyTakeaway:"الخلاصة", backStories:"كل القصص", readStory:"اقرأ القصة",
+  presetBtn:"مثال المحاضرة", whatHappen:"ما الذي يحدث:"
 }};
+
+
+/* ================= UPGRADE: sim captions, lecture-example presets ================= */
+var SIM_HAPPEN = {
+1:[
+ {en:"Arrows show the field's value at every point; the orange probe reads the field, the divergence and the curl where it stands.", ar:"تُظهر الأسهم قيمة المجال عند كل نقطة؛ ويقرأ المسبار البرتقالي المجال والتباعد والالتفاف حيث يقف."},
+ {en:"Colour and contour lines draw the height of a scalar field; the orange arrow is the gradient at the probe, the black arrow is your chosen walking direction.", ar:"يرسم اللون والخطوط الكنتورية ارتفاع مجال قياسي؛ والسهم البرتقالي هو التدرج عند المسبار، والأسود هو اتجاه مشيك الذي اخترته."},
+ {en:"Two vectors, A in teal and B in blue, span a shaded parallelogram; the arc between them is the angle that feeds both products.", ar:"يكوّن متجهان، A بالأخضر المزرقّ و B بالأزرق، متوازي أضلاع مظللاً؛ والقوس بينهما هي الزاوية التي تغذّي كلا الضربين."}],
+2:[
+ {en:"A circular loop floats in the field; the lab adds up the flux and the circulation around its rim and compares both with the theorems.", ar:"تطفو حلقة دائرية في المجال؛ ويجمع المعمل التدفق والدوران حول حافتها ويقارنهما بالمبرهنتين."},
+ {en:"A particle travels from A to B while the lab integrates F·dr step by step along the chosen path.", ar:"يسافر جسيم من A إلى B بينما يكامل المعمل F·dr خطوة بخطوة على طول المسار المختار."}],
+3:[
+ {en:"A projectile flies under gravity alone: its horizontal motion is uniform, its vertical motion is free fall.", ar:"يطير مقذوف تحت الجاذبية وحدها: حركته الأفقية منتظمة، وحركته الرأسية سقوط حر."},
+ {en:"A block rests or slides on a ramp while every force acting on it is drawn to the same scale.", ar:"تستقر كتلة أو تنزلق على مستوى مائل بينما تُرسم كل قوة تؤثر فيها بالمقياس نفسه."},
+ {en:"A particle moves in a circle at constant speed; the animation runs in slow motion so you can follow the velocity and acceleration arrows.", ar:"يتحرك جسيم في دائرة بسرعة ثابتة؛ وتعمل الرسوم المتحركة ببطء لتتمكن من متابعة سهمي السرعة والعجلة."}],
+4:[
+ {en:"A mass slides down a ramp and onto a flat section while the energy bars keep the accounts: potential becomes kinetic, and friction diverts some into heat.", ar:"تنزلق كتلة على منحدر ثم على قسم مسطّح بينما تحفظ أعمدة الطاقة الحسابات: طاقة الوضع تتحول إلى حركة، والاحتكاك يحوّل بعضها إلى حرارة."},
+ {en:"Two carts roll toward each other, collide, and roll away; the readouts audit momentum and kinetic energy live.", ar:"تتدحرج عربتان إحداهما نحو الأخرى، تتصادمان ثم تبتعدان؛ وتراجع القراءات الزخم وطاقة الحركة مباشرة."},
+ {en:"A stretched spring pulls its mass back; the shaded triangle under the F–x line is the stored energy.", ar:"يسحب زنبرك مشدود كتلته عائداً بها؛ والمثلث المظلل تحت خط F–x هو الطاقة المخزّنة."}],
+5:[
+ {en:"A gas in a cylinder is pushed through the chosen process; the moving point on the P–V diagram shades the work as it accumulates.", ar:"يُدفع غاز داخل أسطوانة عبر العملية المختارة؛ وتظلّل النقطة المتحركة على مخطط P–V الشغل أثناء تراكمه."},
+ {en:"Heat flows steadily through a bar from the hot end to the cold end; the drifting dots ride with the heat current.", ar:"تتدفق الحرارة بثبات عبر قضيب من الطرف الساخن إلى البارد؛ وتنجرف النقاط مع التيار الحراري."}],
+6:[
+ {en:"Field lines leave or enter the charges; the dashed circle is the Gaussian surface whose enclosed charge sets the flux.", ar:"تخرج خطوط المجال من الشحنات أو تدخل إليها؛ والدائرة المتقطعة هي سطح غاوس الذي تحدّد شحنته المحصورة التدفق."},
+ {en:"A charge flies in from the left; inside the field region a sideways force, always perpendicular to its motion, bends it into a circle.", ar:"تطير شحنة قادمة من اليسار؛ وداخل منطقة المجال تنحني بها قوة جانبية، عمودية دائماً على حركتها، فترسم دائرة."},
+ {en:"The curved lines are equipotentials of the charge or dipole; the probe reads V and shows E where it stands.", ar:"الخطوط المنحنية هي خطوط تساوي الجهد للشحنة أو للثنائي؛ ويقرأ المسبار V ويُظهر E حيث يقف."}],
+7:[
+ {en:"A ray hits the boundary between two media and splits into reflected and refracted rays; below, the same physics runs inside a fibre.", ar:"يضرب شعاع الحدّ بين وسطين فينقسم إلى شعاعين منعكس ومنكسر؛ وفي الأسفل تعمل الفيزياء نفسها داخل ليف بصري."},
+ {en:"Light through two slits paints bright and dark fringes on the screen; the curve above the band is the intensity profile.", ar:"يرسم الضوء المار عبر شقّين هدباً مضيئة ومظلمة على الشاشة؛ والمنحنى فوق الشريط هو توزيع الشدة."},
+ {en:"Three construction rays leave the tip of the object; where they meet again is the image, drawn in orange.", ar:"تغادر ثلاثة أشعة إنشائية طرف الجسم؛ وحيث تلتقي من جديد تكون الصورة، مرسومة بالبرتقالي."}]
+};
+
+var SIM_PRESETS = {
+1:[
+ {set:{field:"source"}, checks:{stream:true}, note:{en:"Lecture field: the source field F = (x, y), divergence 2 at every point.", ar:"مجال المحاضرة: مجال المصدر F = (x, y)، وتباعده 2 عند كل نقطة."}},
+ {set:{field:"hill", ang:45}, note:{en:"From Worked Example 1.5: the direction (i + j)/√2, at 45 degrees, across a single hill.", ar:"من المثال المحلول 1.5: الاتجاه (i + j)/√2 عند 45 درجة، عبر تلّ واحد."}},
+ {vec:[[3,4],[4,3]], note:{en:"Example 1.1's vector A = (3, 4), with B = (4, 3): compare both products in the plane.", ar:"متجه المثال 1.1 وهو A = (3, 4)، مع B = (4, 3): قارن كلا الضربين في المستوى."}}],
+2:[
+ {set:{field:"source", r:2}, note:{en:"The divergence theorem setup: source field, loop radius 2, flux = 2 × area.", ar:"إعداد مبرهنة التباعد: مجال مصدر ونصف قطر 2، والتدفق = 2 × المساحة."}},
+ {set:{field:"cons", path:"straight"}, note:{en:"The lecture's conservative field: every path from A to B earns exactly −2.88 J. Try the other paths and compare.", ar:"مجال المحاضرة المحافظ: كل المسارات من A إلى B تكسب −2.88 J بالضبط. جرّب باقي المسارات وقارن."}}],
+3:[
+ {set:{v:20, a:45, td:41}, checks:{tgt:true}, note:{en:"A 20 m/s launch, the speed of Example 3.5's car, at 45 degrees: the range is 40.8 m, so the 41 m target falls.", ar:"إطلاق بسرعة 20 m/s، وهي سرعة سيارة المثال 3.5، عند 45 درجة: المدى 40.8 m، فيسقط الهدف عند 41 m."}},
+ {set:{a:30, mu:0}, note:{en:"Example 3.3 exactly: a frictionless 30 degree incline, a = g sin30 = 4.9 m/s².", ar:"المثال 3.3 بالضبط: مستوى مائل أملس عند 30 درجة، والعجلة a = g sin30 = 4.9 m/s²."}},
+ {set:{r:2.5, v:7.5}, note:{en:"Example 3.7 in miniature: a = v²/r = 22.5 m/s² toward the centre (the lecture's car: 15 m/s on R = 50 m gives 4.5 m/s²).", ar:"المثال 3.7 مصغّراً: a = v²/r = 22.5 m/s² نحو المركز (سيارة المحاضرة: 15 m/s على R = 50 m تعطي 4.5 m/s²)."}}],
+4:[
+ {set:{h:5}, checks:{fric:false}, note:{en:"Example 2.1 of Lecture 4: the 2 kg mass from 5 m reaches the bottom at 9.9 m/s carrying 98 J of kinetic energy.", ar:"المثال 2.1 في المحاضرة 4: الكتلة 2 kg من ارتفاع 5 m تصل إلى القاع بسرعة 9.9 m/s وبطاقة حركة 98 J."}},
+ {set:{m1:2, v1:4, m2:3, v2:0, mode:"elastic"}, note:{en:"The lecture's bookkeeping test: 2 kg at 4 m/s meets 3 kg at rest; momentum is 8 kg·m/s before and after.", ar:"اختبار المحاسبة في المحاضرة: 2 kg بسرعة 4 m/s تلتقي بـ 3 kg ساكنة؛ والزخم 8 kg·m/s قبل الاصطدام وبعده."}},
+ {set:{k:150, x:0.3}, note:{en:"A mid-range spring: F = 45 N and U = 6.75 J, the triangle under the F–x line.", ar:"زنبرك متوسط المدى: F = 45 N و U = 6.75 J، وهو المثلث تحت خط F–x."}}],
+5:[
+ {set:{proc:"cycle"}, note:{en:"The lecture's four-stroke cycle: net work 320 J, the enclosed area of the loop.", ar:"دورة المحاضرة رباعية الأشواط: الشغل الصافي 320 J، وهو مساحة الحلقة المحصورة."}},
+ {set:{mat:"400", l:0.2}, note:{en:"Copper at 20 cm thickness: the heat current H = kAΔT/L = 200 W.", ar:"نحاس بسمك 20 cm: التيار الحراري H = kAΔT/L = 200 W."}}],
+6:[
+ {set:{q1:1, r:1}, checks:{two:false}, note:{en:"The charge of Example 6.1, Q = 1 µC: at r = 1 m, E = 8.99 × 10³ N/C and the flux is Q/ε₀.", ar:"شحنة المثال 6.1، Q = 1 µC: عند r = 1 m يكون E = 8.99 × 10³ N/C والتدفق Q/ε₀."}},
+ {set:{v:38, b:1.3, sign:"1"}, note:{en:"A positive charge in a 1.3-unit field: r = v/B ≈ 29.2 units, curving counterclockwise.", ar:"شحنة موجبة في مجال مقداره 1.3 وحدة: r = v/B ≈ 29.2 وحدة، وتنحني عكس اتجاه عقارب الساعة."}},
+ {set:{q:1}, checks:{two:false}, note:{en:"Example 6.3's single charge: equipotentials are circles and E points straight outward.", ar:"شحنة المثال 6.3 المنفردة: خطوط تساوي الجهد دوائر، و E يشير إلى الخارج مباشرة."}}],
+7:[
+ {set:{m1:"1", m2:"1.33", a:30}, note:{en:"Example 7.2 exactly: air into water at 30 degrees, refracted angle 22.1 degrees.", ar:"المثال 7.2 بالضبط: من الهواء إلى الماء عند 30 درجة، وزاوية الانكسار 22.1 درجة."}},
+ {set:{lam:550, d:0.25}, note:{en:"Example 7.1's green light, 550 nm: fringe spacing Δy = 2.64 mm on this screen.", ar:"ضوء المثال 7.1 الأخضر، 550 nm: المسافة بين الهدب Δy = 2.64 mm على هذه الشاشة."}},
+ {set:{do:30, f:15}, note:{en:"Object at 2F: the image forms at 2F on the other side, the same size, m = −1.", ar:"الجسم عند 2F: تتكوّن الصورة عند 2F على الجانب الآخر، وبالحجم نفسه، m = −1."}}]
+};
+
+function happenOf(n, i){
+  var H = SIM_HAPPEN[n] && SIM_HAPPEN[n][i];
+  if(!H) return '';
+  return LANG === 'ar' ? H.ar : H.en;
+}
+function applyPreset(panel, n, i){
+  var P = SIM_PRESETS[n] && SIM_PRESETS[n][i];
+  if(!P) return;
+  function fire(el){ el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); }
+  if(P.set) Object.keys(P.set).forEach(function(k){ var el = panel.querySelector('[data-r="' + k + '"]'); if(el){ el.value = P.set[k]; fire(el); } });
+  if(P.checks) Object.keys(P.checks).forEach(function(k){ var el = panel.querySelector('[data-r="' + k + '"]'); if(el){ el.checked = P.checks[k]; fire(el); } });
+  if(P.vec) panel.dispatchEvent(new CustomEvent('dm-vec-preset', {detail: P.vec}));
+  var note = panel.querySelector('[data-r="presetnote"]');
+  if(note && P.note){ note.textContent = LANG === 'ar' ? P.note.ar : P.note.en; note.hidden = false; }
+}
+
+/* ================= UPGRADE: Stories (قصص ومعلومات) ================= */
+var STORIES = {
+1:{ panels:[
+ '<svg viewBox="0 0 300 190"><circle cx="252" cy="34" r="16" fill="var(--gold)"/><path d="M10 158 Q150 148 290 158" stroke="#3b82c4" stroke-width="3" fill="none"/><path d="M30 158 Q150 140 270 158" stroke="#3b82c4" stroke-width="2" fill="none" opacity=".6"/><path d="M25 128 L275 128" stroke="var(--ink)" stroke-width="4"/><path d="M25 128 Q150 62 275 128" stroke="var(--ink)" stroke-width="4" fill="none"/><path d="M60 128 L60 112 M110 128 L110 96 M190 128 L190 96 M240 128 L240 112" stroke="var(--ink)" stroke-width="3"/><circle cx="138" cy="82" r="8" fill="var(--teal)"/><path d="M138 90 L138 112 M138 98 L124 106 M138 98 L152 104 M138 112 L128 128 M138 112 L150 128" stroke="var(--teal)" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="176" cy="84" r="8" fill="var(--gold)"/><path d="M176 92 L176 112 M176 100 L164 108 M176 100 L188 106 M176 112 L166 128 M176 112 L186 128" stroke="var(--gold)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+ '<svg viewBox="0 0 300 190"><circle cx="70" cy="140" r="17" fill="var(--teal)"/><path d="M58 122 Q70 104 84 120" stroke="var(--teal)" stroke-width="4" fill="none"/><ellipse cx="180" cy="72" rx="98" ry="48" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><path d="M104 108 L88 132 L122 116" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text x="180" y="80" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">i² = j² = k² = ijk = −1</text></svg>',
+ '<svg viewBox="0 0 300 190"><rect x="55" y="35" width="190" height="105" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="2"/><text x="150" y="80" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)">i² = j² = k²</text><text x="150" y="112" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)">= ijk = −1</text><rect x="105" y="152" width="90" height="20" rx="4" fill="var(--gold)"/><text x="150" y="167" text-anchor="middle" font-size="11" font-weight="700" fill="#081a26">1843</text></svg>'],
+ cap:[["The walk along the Royal Canal","المشية على طول القناة الملكية"],["The flash of insight","ومضة البصيرة"],["Carved into Brougham Bridge","منحوتة في جسر بروم"]],
+ en:{title:"The Formula Carved in a Bridge", teaser:"Dublin, 1843: a walk along a canal, a flash of insight, and a formula carved into a bridge.",
+  body:"On 16 October 1843, William Rowan Hamilton was walking into Dublin along the Royal Canal with his wife, turning over a problem that had resisted him for years: how to multiply triples of numbers the way complex numbers multiply pairs. Triples kept failing. Then, in a flash he later described as a circuit of thought closing, he saw that the answer was not triples but quadruples: numbers of the form a + bi + cj + dk, bound by the rule i² = j² = k² = ijk = −1. Afraid the idea would escape him, he stopped on Brougham Bridge and carved the formula into the stone with a penknife. Hamilton called the new numbers quaternions, and they dominated vector mathematics for the rest of the century. The tools of this lecture were later carved out of quaternion multiplication by Gibbs and Heaviside. A plaque on the bridge marks the spot today, and mathematicians retrace the walk every year.",
+  physics:"Multiply two pure quaternions built from vectors A and B and you get −A·B + A×B: one multiplication containing both products of this lecture. Hamilton's i, j and k became the unit vectors of every physics course, and gradient, divergence and curl were first written in the language he invented on that walk.",
+  takeaway:"The dot and cross products were born together, inside a single multiplication discovered on a walk."},
+ ar:{title:"المعادلة المنحوتة في جسر", teaser:"دبلن، 1843: مشية على طول قناة، وومضة بصيرة، ومعادلة تُنحت في جسر.",
+  body:"في 16 أكتوبر 1843 كان ويليام روان هاملتون يمشي إلى دبلن على طول القناة الملكية بصحبة زوجته، وهو يفكر في مشكلة قاومته لسنوات: كيف نضرب ثلاثيات من الأعداد كما نضرب الأعداد المركبة في صورة أزواج؟ كانت الثلاثيات تفشل دائماً. ثم، في ومضة وصفها لاحقاً بأنها إغلاق لدائرة فكرية، رأى أن الجواب ليس الثلاثيات بل الرباعيات: أعداد على الصورة a + bi + cj + dk تربطها القاعدة i² = j² = k² = ijk = −1. وخوفاً من أن تفلت منه الفكرة، توقف على جسر بروم ونحت المعادلة في الحجر بسكين جيب. سمّى هاملتون الأعداد الجديدة كواتيرنيونات، وهيمنت على رياضيات المتجهات بقية القرن، ثم استخرج غيبس وهيفيسايد أدوات هذه المحاضرة من ضرب الكواتيرنيونات. وما تزال لوحة على الجسر تخلّد المكان، ويعيد الرياضيون تتبّع تلك المشية كل عام. ويُقام في 16 أكتوبر من كل عام مسير هاملتون في دبلن، يبدأ من مرصد دونسينك وينتهي عند الجسر، تخليداً للحظة الاكتشاف، وما يزال الجسر وجهة للزوار من كل مكان.",
+  physics:"اضرب كواتيرنيونين صافيين مبنيين من المتجهين A و B تحصل على −A·B + A×B: ضرب واحد يحتوي كلا ضربَي هذه المحاضرة. وصارت وحدات هاملتون i و j و k هي متجهات الوحدة في كل مقررات الفيزياء، وكُتب التدرج والتباعد والالتفاف أول مرة باللغة التي اخترعها في تلك المشية.",
+  takeaway:"وُلد الضرب القياسي والاتجاهي معاً، داخل عملية ضرب واحدة اكتُشفت أثناء مشية."}},
+2:{ panels:[
+ '<svg viewBox="0 0 300 190"><rect x="35" y="30" width="230" height="118" rx="8" fill="var(--navy-2)"/><text x="150" y="82" text-anchor="middle" font-size="21" font-weight="700" fill="var(--hero-ink)">1 + 2 + 3 + … + 100</text><text x="150" y="118" text-anchor="middle" font-size="13" fill="var(--hero-sub)">= ?</text><circle cx="252" cy="160" r="10" fill="var(--teal)"/><path d="M252 170 L252 184 M252 176 L240 182 M252 176 L264 182" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/></svg>',
+ '<svg viewBox="0 0 300 190"><path d="M45 60 Q150 8 255 60" stroke="var(--teal)" stroke-width="3" fill="none"/><path d="M75 96 Q150 56 225 96" stroke="var(--gold)" stroke-width="3" fill="none"/><text x="45" y="82" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">1</text><text x="255" y="82" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">100</text><text x="75" y="118" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">2</text><text x="225" y="118" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">99</text><text x="150" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="var(--teal)">101</text><text x="150" y="174" text-anchor="middle" font-size="16" font-weight="700" fill="var(--gold)">101</text></svg>',
+ '<svg viewBox="0 0 300 190"><rect x="40" y="38" width="220" height="114" rx="8" fill="var(--navy-2)"/><text x="150" y="88" text-anchor="middle" font-size="24" font-weight="700" fill="var(--hero-ink)">50 × 101</text><text x="150" y="128" text-anchor="middle" font-size="26" font-weight="700" fill="var(--gold)">= 5050</text></svg>'],
+ cap:[["The quiet-hour task","مهمة ساعة الهدوء"],["Pairing the two ends","اقتران الطرفين"],["Fifty pairs of 101","خمسون زوجاً من 101"]],
+ en:{title:"The Schoolboy Who Out-Added His Teacher", teaser:"A teacher hoping for a quiet hour, a sum from 1 to 100, and an answer in under a minute.",
+  body:"Carl Friedrich Gauss was seven or eight years old when his schoolmaster, hoping for a quiet hour, set the class to add the numbers from 1 to 100. Almost at once the boy laid his slate on the teacher's desk with the answer: 5050. He had not added term by term. He had paired the numbers from the two ends: 1 with 100, 2 with 99, 3 with 98, fifty pairs in all, each summing to 101, so the total is 50 × 101 = 5050. The story comes from Gauss's own telling late in life, and small details vary between versions, but the trick is exactly the kind of thinking this lecture rewards: replace a long sum by a visible pattern. Summation is the childhood of integration. When you replace a sum of thin slices by an integral, pairing, symmetry and cancellation are still doing the heavy lifting, and the boy grew up to give his name to the theorem that closes this lecture.",
+  physics:"The pairing works because the series is arithmetic: every pair shares one sum. Integration uses the same instinct at infinite resolution, and the divergence theorem, often called Gauss's theorem, turns a volume full of tiny contributions into a single surface flux, the grown-up version of the schoolboy's shortcut.",
+  takeaway:"A sum you cannot face term by term may collapse when you find the pattern, the same leap that turns sums into integrals."},
+ ar:{title:"الصبي الذي فاق معلّمه في الجمع", teaser:"معلّم يريد ساعة هدوء، وجمع من 1 إلى 100، وجواب في أقل من دقيقة.",
+  body:"كان كارل فريدريش غاوس في السابعة أو الثامنة من عمره حين أراد معلّمه ساعة من الهدوء، فكلّف الفصل بجمع الأعداد من 1 إلى 100. وبعد لحظات تقريباً وضع الصبي لوحه على مكتب المعلم وعليه الجواب: 5050. لم يكن قد جمع عدداً فوق عدد، بل قرن الأعداد من الطرفين: 1 مع 100، و2 مع 99، و3 مع 98، خمسين زوجاً في المجموع، كل زوج يساوي 101، فالمجموع 50 × 101 = 5050. وصلتنا القصة من رواية غاوس نفسه في أواخر حياته، وتختلف تفاصيل صغيرة بين الروايات، لكن الحيلة هي بالضبط نوع التفكير الذي تكافئه هذه المحاضرة: استبدل جمعاً طويلاً بنمط تراه العين. فالجمع هو طفولة التكامل، وحين تستبدل بمجموع الشرائح الرفيعة تكاملاً، يظل الاقتران والتماثل والإلغاء هي ما يحمل العبء، وكبر الصبي ليحمل اسمه المبرهنة التي تختم هذه المحاضرة. وظل غاوس يروي هذه الحادثة بفخر في شيخوخته باعتبارها من أوائل علامات نبوغه، وقد صارت الحيلة قاعدة عامة: مجموع أي متسلسلة حسابية يساوي عدد حدودها مضروباً في متوسط الحدين الأول والأخير.",
+  physics:"ينجح الاقتران لأن المتسلسلة حسابية: كل زوج يشارك المجموع نفسه. ويستخدم التكامل الغريزة نفسها بدقة لا نهائية، وتحوّل مبرهنة التباعد، التي تُسمى غالباً مبرهنة غاوس، حجماً مليئاً بإسهامات صغيرة إلى تدفق سطحي واحد، وهي النسخة البالغة من اختصار الصبي.",
+  takeaway:"قد ينهار جمع لا تستطيع مواجهته عدداً عدداً حين تجد النمط، وهي القفزة نفسها التي تحوّل المجاميع إلى تكاملات."}},
+3:{ panels:[
+ '<svg viewBox="0 0 300 190"><rect x="22" y="92" width="62" height="52" fill="var(--surface-2)" stroke="var(--line)" stroke-width="2"/><path d="M16 94 L53 62 L90 94 Z" fill="var(--warn)"/><rect x="46" y="116" width="14" height="28" fill="var(--navy-2)"/><path d="M212 144 L212 92" stroke="var(--gold)" stroke-width="7" stroke-linecap="round"/><circle cx="186" cy="66" r="26" fill="var(--teal)" opacity=".85"/><circle cx="216" cy="50" r="30" fill="var(--teal)"/><circle cx="244" cy="70" r="24" fill="var(--teal)" opacity=".85"/><circle cx="200" cy="58" r="6" fill="#c2410c"/><circle cx="232" cy="44" r="6" fill="#c2410c"/><path d="M214 84 L214 116" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="214" cy="126" r="6" fill="#c2410c"/><path d="M100 168 L290 168" stroke="var(--line)" stroke-width="3"/></svg>',
+ '<svg viewBox="0 0 300 190"><circle cx="105" cy="118" r="46" fill="#3b82c4"/><path d="M72 96 Q92 84 108 94 Q126 84 140 100" stroke="#0a6e6a" stroke-width="5" fill="none"/><circle cx="105" cy="118" r="86" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 6"/><circle cx="238" cy="52" r="13" fill="var(--surface-2)" stroke="var(--muted)" stroke-width="2"/><circle cx="128" cy="66" r="6" fill="#c2410c"/><path d="M128 74 L128 92" stroke="#c2410c" stroke-width="3"/><path d="M122 86 L128 94 L134 86" stroke="#c2410c" stroke-width="3" fill="none"/><path d="M196 84 Q214 66 224 58" stroke="var(--gold)" stroke-width="3" fill="none"/><path d="M216 56 L226 54 L222 64" stroke="var(--gold)" stroke-width="3" fill="none"/></svg>',
+ '<svg viewBox="0 0 300 190"><rect x="70" y="42" width="34" height="106" fill="#c2410c"/><rect x="196" y="140" width="34" height="8" fill="#3b82c4"/><path d="M40 152 L260 152" stroke="var(--line)" stroke-width="3"/><text x="87" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">g</text><text x="213" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">g/3600</text><text x="87" y="172" text-anchor="middle" font-size="13" fill="var(--muted)">apple</text><text x="213" y="172" text-anchor="middle" font-size="13" fill="var(--muted)">Moon</text></svg>'],
+ cap:[["The orchard at Woolsthorpe","البستان في وولستورب"],["Could gravity reach the Moon?","هل تصل الجاذبية إلى القمر؟"],["Sixty times farther, 3600 times weaker","أبعد 60 مرة، وأضعف 3600 مرة"]],
+ en:{title:"An Apple, a Plague, and the Moon", teaser:"Woolsthorpe, 1666: a falling apple, and a question that reached the Moon.",
+  body:"In 1666, plague closed Cambridge University, and the 23-year-old Isaac Newton went home to Woolsthorpe Manor in Lincolnshire. In what he later called his miraculous year he worked on calculus, on optics, and on gravity. Late in life he told visitors a story from that time: watching an apple fall in the orchard, he asked himself whether the gravity that pulls the apple to the ground could reach as far as the Moon. The fall was nothing new; the question was. Newton tested it with numbers. The Moon sits about 60 times farther from Earth's centre than the apple, so if gravity weakens with the inverse square of the distance, the Moon should fall toward Earth with an acceleration 3600 times smaller than the apple's. The Moon's orbit matched the prediction. One law now governed the orchard and the sky, and the mechanics of this lecture, built from F = ma and universal gravitation, is that single idea at work.",
+  physics:"The Moon test is an inverse-square check: acceleration falls as 1/r², so 60 times the distance means 1/3600 of g, exactly the centripetal acceleration the Moon's orbit requires. Newton's laws plus one force law then organise every projectile, ramp and circle in this lecture.",
+  takeaway:"The apple and the Moon obey one law; asking how far a force reaches is the start of universal physics."},
+ ar:{title:"تفاحة وطاعون وقمر", teaser:"وولستورب، 1666: تفاحة تسقط، وسؤال يصل إلى القمر.",
+  body:"في عام 1666 أغلق الطاعون جامعة كامبريدج، فعاد إسحاق نيوتن، وهو في الثالثة والعشرين، إلى بيت أسرته في وولستورب بمقاطعة لينكولنشاير. وفي ما سمّاه لاحقاً عامه المعجزة عمل على التفاضل والتكامل وعلى البصريات وعلى الجاذبية. وفي أواخر حياته روى لزواره قصة من ذلك الزمن: بينما كان يشاهد تفاحة تسقط في البستان، سأل نفسه إن كانت الجاذبية التي تشدّ التفاحة إلى الأرض تصل إلى القمر نفسه. لم يكن السقوط جديداً، بل كان السؤال هو الجديد. واختبر نيوتن الفكرة بالأرقام: القمر أبعد عن مركز الأرض من التفاحة بنحو 60 مرة، فإذا ضعفت الجاذبية مع مربع المسافة العكسي، وجب أن يسقط القمر نحو الأرض بعجلة أصغر من عجلة التفاحة بـ 3600 مرة. وتطابق مدار القمر مع التنبؤ. وصار قانون واحد يحكم البستان والسماء، وميكانيكا هذه المحاضرة، المبنية على F = ma والجذب العام، هي تلك الفكرة الواحدة تعمل. وقد كتب نيوتن خلاصة هذه الأفكار لاحقاً في كتابه الأصول الرياضية للفلسفة الطبيعية عام 1687، وهو الكتاب الذي أسس الفيزياء الحديثة وأعاد رسم صورة الكون كله.",
+  physics:"اختبار القمر هو فحص للتربيع العكسي: تتناقص العجلة مثل 1/r²، فمسافة أكبر 60 مرة تعني 1/3600 من g، وهي بالضبط العجلة المركزية التي يتطلبها مدار القمر. وبعدها تنظّم قوانين نيوتن مع قانون قوة واحد كل مقذوف ومنحدر ودائرة في هذه المحاضرة.",
+  takeaway:"التفاحة والقمر يطيعان قانوناً واحداً؛ والسؤال عن مدى وصول القوة هو بداية الفيزياء الكونية."}},
+4:{ panels:[
+ '<svg viewBox="0 0 300 190"><rect x="118" y="66" width="64" height="88" rx="6" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="2"/><path d="M126 78 L174 78 L174 142 L126 142 Z" fill="#3b82c4" opacity=".45"/><path d="M150 70 L150 146 M132 108 L168 108 M138 92 L162 124 M162 92 L138 124" stroke="var(--warn)" stroke-width="4" stroke-linecap="round"/><path d="M128 66 L84 30 M172 66 L216 30" stroke="var(--muted)" stroke-width="2"/><rect x="66" y="30" width="34" height="30" rx="4" fill="var(--navy-2)"/><rect x="200" y="30" width="34" height="30" rx="4" fill="var(--navy-2)"/><path d="M83 66 L83 78 M217 66 L217 78" stroke="var(--warn)" stroke-width="3"/><path d="M78 72 L83 80 L88 72 M212 72 L217 80 L222 72" stroke="var(--warn)" stroke-width="3" fill="none"/><path d="M60 162 L240 162" stroke="var(--line)" stroke-width="3"/></svg>',
+ '<svg viewBox="0 0 300 190"><rect x="141" y="26" width="18" height="104" rx="9" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="2"/><rect x="146" y="66" width="8" height="60" fill="#c2410c"/><circle cx="150" cy="146" r="19" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="2"/><circle cx="150" cy="146" r="11" fill="#c2410c"/><path d="M160 44 L178 44 M160 66 L178 66 M160 88 L178 88 M160 110 L178 110" stroke="var(--muted)" stroke-width="2"/><path d="M196 60 Q214 84 204 108" stroke="var(--warn)" stroke-width="3" fill="none"/><path d="M198 100 L203 110 L210 100" stroke="var(--warn)" stroke-width="3" fill="none"/></svg>',
+ '<svg viewBox="0 0 300 190"><path d="M60 62 L240 62" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><path d="M150 62 L134 92 L166 92 Z" fill="var(--muted)"/><path d="M150 92 L150 106" stroke="var(--ink)" stroke-width="3"/><path d="M84 62 L70 96 M84 62 L98 96" stroke="var(--muted)" stroke-width="2"/><path d="M58 96 Q84 112 110 96 Z" fill="var(--gold)"/><path d="M216 62 L202 96 M216 62 L230 96" stroke="var(--muted)" stroke-width="2"/><path d="M190 96 Q216 112 242 96 Z" fill="#c2410c"/><text x="84" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">mgh</text><text x="216" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">heat</text><text x="150" y="168" text-anchor="middle" font-size="15" font-weight="700" fill="var(--teal)">4.2 J ≈ 1 cal</text></svg>'],
+ cap:[["Weights, paddles and water","أثقال ومجاديف وماء"],["Reading the tiny warming","قراءة الدفء الضئيل"],["One exchange rate for heat and work","سعر صرف واحد للحرارة والشغل"]],
+ en:{title:"The Brewer Who Weighed Heat", teaser:"Manchester, 1840s: falling weights, a paddle wheel, and the price of heat.",
+  body:"James Prescott Joule was a Manchester brewer's son who turned a brewery into a laboratory. In the 1840s he built a beautifully simple machine: falling weights turned a paddle wheel inside a can of water, while a sensitive thermometer read the water's tiny warming. The weights' lost potential energy, mgh, could be measured exactly, and so could the heat the water gained. Again and again, with water, with oil and with mercury, Joule found the same exchange rate: about 4.2 joules of mechanical work for each calorie of heat, or in his own units, 772 foot-pounds to warm a pound of water by one Fahrenheit degree. Many scientists doubted that a brewer could out-measure the universities, but the numbers held. Heat was not a fluid, as the old caloric theory claimed; it was energy in transit. The first law of thermodynamics, and every energy account in this lecture, rests on Joule's paddle wheel.",
+  physics:"Joule's experiment is the work-energy theorem with a thermometer: mgh goes in, a temperature rise comes out, and one conversion factor joins them. That factor, 4.186 joules per calorie, is why the thermal bar in this lecture's Energy Lab is kept in the same joules as the kinetic and potential bars.",
+  takeaway:"Energy conservation was not declared; it was measured, one falling weight at a time."},
+ ar:{title:"صانع الجعة الذي وزن الحرارة", teaser:"مانشستر، أربعينيات القرن التاسع عشر: أثقال ساقطة وعجلة مجاديف وثمن الحرارة.",
+  body:"كان جيمس بريسكوت جول ابن صانع جعة في مانشستر، فحوّل المصنع إلى مختبر. وفي أربعينيات القرن التاسع عشر بنى آلة بسيطة ببراعة: أثقال ساقطة تدير عجلة مجاديف داخل علبة ماء، بينما يقرأ ترمومتر حساس الدفء الضئيل للماء. أمكن قياس طاقة الوضع المفقودة للأثقال mgh بدقة، وكذلك الحرارة التي اكتسبها الماء. ومرة بعد مرة، بالماء وبالزيت وبالزئبق، وجد جول سعر الصرف نفسه: نحو 4.2 جول من الشغل الميكانيكي مقابل كل سعرة حرارية، أو بوحداته هو: 772 رطلاً قدمياً لتسخين رطل ماء درجة فهرنهايت واحدة. وشكك علماء كثيرون في أن يتفوّق صانع جعة على الجامعات في القياس، لكن الأرقام صمدت. فالحرارة ليست سائلاً كما زعمت نظرية الكالوريك القديمة، بل طاقة في حالة انتقال. ويقوم القانون الأول للديناميكا الحرارية، وكل حسابات الطاقة في هذه المحاضرة، على عجلة جول ذات المجاديف. وقد نُشرت نتائجه الحاسمة عام 1849 في بحث قُدّم إلى الجمعية الملكية في لندن، بعد سنوات من تجاهل أبحاثه الأولى، وحملت وحدة الطاقة العالمية اسمه تكريماً له.",
+  physics:"تجربة جول هي مبرهنة الشغل والطاقة مع ترمومتر: يدخل mgh ويخرج ارتفاع في درجة الحرارة، ويربطهما معامل تحويل واحد. هذا المعامل، 4.186 جول لكل سعرة، هو سبب قياس العمود الحراري في معمل الطاقة بهذه المحاضرة بالجول نفسه كعمودَي الحركة والوضع.",
+  takeaway:"حفظ الطاقة لم يُعلَن؛ بل قِيس، ثقلاً ساقطاً بعد ثقل."}},
+5:{ panels:[
+ '<svg viewBox="0 0 300 190"><rect x="52" y="96" width="110" height="52" rx="8" fill="var(--navy-2)"/><rect x="76" y="52" width="16" height="48" fill="var(--navy-2)"/><circle cx="84" cy="38" r="9" fill="var(--surface-2)" opacity=".8"/><circle cx="98" cy="24" r="12" fill="var(--surface-2)" opacity=".6"/><circle cx="212" cy="128" r="30" fill="none" stroke="var(--warn)" stroke-width="6"/><path d="M212 98 L212 158 M182 128 L242 128 M191 107 L233 149 M233 107 L191 149" stroke="var(--warn)" stroke-width="3"/><path d="M30 156 L272 156" stroke="var(--line)" stroke-width="3"/><rect x="170" y="104" width="26" height="12" fill="var(--muted)"/></svg>',
+ '<svg viewBox="0 0 300 190"><path d="M52 22 L52 158 L262 158" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M96 56 Q150 40 204 56 L204 108 Q150 124 96 108 Z" fill="none" stroke="var(--teal)" stroke-width="4"/><path d="M146 44 L158 42 L152 52" stroke="var(--teal)" stroke-width="3" fill="none"/><path d="M206 92 L210 104 L198 102" stroke="var(--teal)" stroke-width="3" fill="none"/><path d="M154 122 L142 124 L148 114" stroke="var(--teal)" stroke-width="3" fill="none"/><path d="M94 74 L90 62 L102 64" stroke="var(--teal)" stroke-width="3" fill="none"/><text x="66" y="52" font-size="14" font-weight="700" fill="#c2410c">Th</text><text x="66" y="140" font-size="14" font-weight="700" fill="#3b82c4">Tc</text><text x="238" y="90" font-size="14" font-weight="700" fill="var(--ink)">P–V</text></svg>',
+ '<svg viewBox="0 0 300 190"><rect x="88" y="18" width="124" height="34" rx="8" fill="#c2410c"/><text x="150" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Th</text><rect x="88" y="138" width="124" height="34" rx="8" fill="#3b82c4"/><text x="150" y="161" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Tc</text><circle cx="150" cy="95" r="24" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="2"/><text x="150" y="101" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">W</text><path d="M150 52 L150 68 M150 122 L150 136" stroke="var(--muted)" stroke-width="3"/><text x="238" y="101" font-size="15" font-weight="700" fill="var(--teal)">η = 1 − Tc/Th</text></svg>'],
+ cap:[["The age of steam","عصر البخار"],["The ideal cycle","الدورة المثالية"],["Only the temperatures matter","لا يهم إلا درجتا الحرارة"]],
+ en:{title:"The Book Nobody Read", teaser:"Paris, 1824: one short book invents thermodynamics, and almost vanishes.",
+  body:"Sadi Carnot was a 27-year-old French engineer when, in 1824, he published a short book: Reflections on the Motive Power of Fire. Britain's steam engines were conquering industry, yet nobody understood their limits. Carnot imagined an ideal engine running a perfectly reversible cycle, the cycle that still bears his name, and proved that no engine working between the same two temperatures can do better. Efficiency, he showed, depends only on the temperatures of the hot source and the cold sink. Almost nobody read the book. Carnot died of cholera in 1832, aged 36, and most of his papers were burned, as was customary with a cholera victim's belongings. One surviving notebook showed he had already come to see heat as a form of motion, years ahead of his time. Clapeyron rescued the cycle a decade later, and Kelvin and Clausius built thermodynamics, the subject of this lecture, on the foundation Carnot had laid at 27.",
+  physics:"The Carnot cycle is two isotherms and two adiabats on the P–V diagram, the same four process types as this lecture's PV Lab. Its efficiency, 1 − Tc/Th with absolute temperatures, is the ceiling for every real engine, including the four-stroke cycle you ran in the simulation.",
+  takeaway:"A 27-year-old's unread book set the speed limit for every engine ever built."},
+ ar:{title:"الكتاب الذي لم يقرأه أحد", teaser:"باريس، 1824: كتاب قصير واحد يخترع الديناميكا الحرارية، وكاد يختفي.",
+  body:"كان سادي كارنو مهندساً فرنسياً في السابعة والعشرين حين نشر عام 1824 كتاباً قصيراً: تأملات في القوة المحركة للنار. كانت محركات بريطانيا البخارية تغزو الصناعة، ومع ذلك لم يفهم أحد حدودها. تخيّل كارنو محركاً مثالياً يعمل في دورة انعكاسية تماماً، هي الدورة التي ما تزال تحمل اسمه، وأثبت أن لا محرك يعمل بين درجتي الحرارة نفسيهما يستطيع أن يتفوّق عليه. فالكفاءة، كما بيّن، لا تعتمد إلا على درجتي حرارة المصدر الساخن والمصرف البارد. ولم يقرأ الكتاب أحد تقريباً. ومات كارنو بالكوليرا عام 1832 عن 36 عاماً، وأُحرقت معظم أوراقه كما جرت العادة مع متعلقات ضحايا الكوليرا. وأظهر دفتر نجا من الحرق أنه كان قد أدرك أن الحرارة صورة من صور الحركة، قبل عصره بسنوات. وأنقذ كلابيرون الدورة بعد عقد، وبنى كلفن وكلاوزيوس الديناميكا الحرارية، موضوع هذه المحاضرة، على الأساس الذي وضعه كارنو في السابعة والعشرين. ولم يُعرف قدر الكتاب إلا بعد أن أعاد كلابيرون صياغة الدورة تحليلياً عام 1834، فصارت رسومها ومعادلاتها في متناول المهندسين والعلماء.",
+  physics:"دورة كارنو عمليتان متساويتا الحرارة وعمليتان أدياباتيتان على مخطط P–V، وهي أنواع العمليات الأربع نفسها في معمل PV بهذه المحاضرة. وكفاءتها، 1 − Tc/Th بدرجات الحرارة المطلقة، هي السقف لكل محرك حقيقي، بما فيه الدورة رباعية الأشواط التي شغّلتها في المحاكاة.",
+  takeaway:"كتاب لم يُقرأ كتبه شاب في السابعة والعشرين وضع حدّ السرعة لكل محرك بُني على الإطلاق."}},
+6:{ panels:[
+ '<svg viewBox="0 0 300 190"><rect x="30" y="138" width="240" height="12" fill="var(--gold)"/><rect x="58" y="106" width="52" height="32" fill="var(--navy-2)"/><rect x="64" y="78" width="46" height="28" fill="var(--teal)" transform="rotate(-4 87 92)"/><rect x="70" y="52" width="40" height="26" fill="var(--warn)" transform="rotate(3 90 65)"/><path d="M216 138 L216 84" stroke="var(--muted)" stroke-width="4"/><path d="M188 84 L244 84 L216 52 Z" fill="var(--gold)"/><circle cx="216" cy="102" r="13" fill="var(--gold)" opacity=".35"/><circle cx="150" cy="160" r="9" fill="var(--teal)"/><path d="M150 169 L150 182" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/></svg>',
+ '<svg viewBox="0 0 300 190"><ellipse cx="150" cy="95" rx="118" ry="62" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 7"/><ellipse cx="150" cy="95" rx="86" ry="42" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 6"/><ellipse cx="150" cy="95" rx="56" ry="26" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 5"/><rect x="104" y="80" width="46" height="30" fill="#c2410c"/><rect x="150" y="80" width="46" height="30" fill="#3b82c4"/><text x="127" y="101" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">N</text><text x="173" y="101" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">S</text></svg>',
+ '<svg viewBox="0 0 300 190"><path d="M118 60 q10 -22 20 0 q10 22 20 0 q10 -22 20 0 q10 22 20 0" stroke="var(--teal)" stroke-width="4" fill="none"/><path d="M118 130 q10 -22 20 0 q10 22 20 0 q10 -22 20 0 q10 22 20 0" stroke="var(--teal)" stroke-width="4" fill="none" opacity=".55"/><rect x="34" y="76" width="52" height="20" fill="#c2410c"/><rect x="60" y="76" width="26" height="20" fill="#3b82c4"/><path d="M92 86 L112 86" stroke="var(--ink)" stroke-width="3"/><path d="M104 79 L113 86 L104 93" stroke="var(--ink)" stroke-width="3" fill="none"/><path d="M238 52 A34 34 0 1 1 224 38" stroke="var(--gold)" stroke-width="3" fill="none"/><path d="M216 30 L225 37 L213 41" stroke="var(--gold)" stroke-width="3" fill="none"/><circle cx="238" cy="120" r="17" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="2"/><path d="M238 120 L248 108" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/></svg>'],
+ cap:[["The bookbinder's bench","منضدة المجلّد"],["Lines of force in iron filings","خطوط القوة في برادة الحديد"],["1831: induction","1831: الحث الكهرومغناطيسي"]],
+ en:{title:"The Bookbinder Who Saw Fields", teaser:"London, 1831: a bookbinder's apprentice sees the invisible and invents the field.",
+  body:"Michael Faraday left school at thirteen and was apprenticed to a London bookbinder. He educated himself from the books he bound, attended Humphry Davy's public lectures, and sent Davy a beautifully bound volume of the notes he had taken. Davy hired him at the Royal Institution, where Faraday remained for his whole career and became the greatest experimental physicist of his century. He thought in pictures: scatter iron filings around a magnet and they line up along curves, his lines of force, the field made visible. In 1831 he discovered that a changing magnetic field induces an electric current, the effect behind every generator and transformer. Faraday published his experiments in meticulous detail and turned down honours and wealth that might have pulled him from the bench. The man with almost no formal mathematics gave physics the field itself, the idea on which this whole lecture, and Maxwell's equations after it, are built.",
+  physics:"Faraday's lines of force are the field lines drawn throughout this lecture's labs: where they crowd, the field is strong; their direction is the direction of the push. His induction law, a changing flux through a loop drives an EMF, is the circulation idea of Lecture 2 put to work.",
+  takeaway:"The field was first seen, not calculated: iron filings on paper changed physics forever."},
+ ar:{title:"المجلّد الذي رأى المجالات", teaser:"لندن، 1831: صبي مجلّد يرى غير المرئي ويخترع المجال.",
+  body:"ترك مايكل فاراداي المدرسة في الثالثة عشرة وتدرّب لدى مجلّد كتب في لندن. وعلّم نفسه من الكتب التي كان يجلّدها، وحضر محاضرات همفري ديفي العامة، وأرسل إلى ديفي مجلداً مجلّداً بعناية من الملاحظات التي دوّنها. فوظّفه ديفي في المعهد الملكي، حيث بقي فاراداي طوال حياته المهنية وصار أعظم فيزيائي تجريبي في قرنه. كان يفكّر بالصور: انثر برادة الحديد حول مغناطيس فتصطفّ على طول منحنيات، هي خطوط قوّته، المجال وقد صار مرئياً. وفي عام 1831 اكتشف أن المجال المغناطيسي المتغير يولّد تياراً كهربائياً، وهو الأثر الذي تقوم عليه كل المولدات والمحولات. ونشر فاراداي تجاربه بتفصيل دقيق، ورفض الأوسمة والثروة التي قد تبعده عن منضدة المختبر. فالرجل الذي لم ينل من الرياضيات الرسمية شيئاً تقريباً منح الفيزياء المجال نفسه، الفكرة التي تقوم عليها هذه المحاضرة كلها، ومعادلات ماكسويل بعدها. ومن أعماله أيضاً نماذج أول محرك كهربائي وأول مولّد كهربائي، وما يزال المعهد الملكي يقيم محاضرات عيد الميلاد العلمية التي أسسها للجمهور حتى اليوم.",
+  physics:"خطوط قوة فاراداي هي خطوط المجال المرسومة في معامل هذه المحاضرة كلها: حيث تزدحم يكون المجال قوياً، واتجاهها هو اتجاه الدفع. وقانونه للحث، أن التدفق المتغير عبر حلقة يولّد قوة دافعة كهربائية، هو فكرة الدوران من المحاضرة 2 وقد وُضعت في العمل.",
+  takeaway:"المجال رُئي أولاً ولم يُحسَب: برادة حديد على ورقة غيّرت الفيزياء إلى الأبد."}},
+7:{ panels:[
+ '<svg viewBox="0 0 300 190"><circle cx="52" cy="36" r="15" fill="var(--gold)"/><path d="M96 128 a54 54 0 0 1 108 0 Z" fill="var(--navy-2)"/><path d="M150 74 L150 58" stroke="var(--gold)" stroke-width="4"/><circle cx="150" cy="52" r="5" fill="var(--gold)"/><rect x="222" y="52" width="14" height="76" fill="var(--navy-2)"/><path d="M216 66 L242 66 L242 78 L216 78 Z" fill="var(--navy-2)"/><rect x="86" y="128" width="150" height="10" fill="var(--navy-2)"/><path d="M96 168 Q128 150 150 164 Q172 150 204 168 L204 182 Q172 166 150 178 Q128 166 96 182 Z" fill="var(--surface-2)" stroke="var(--line)" stroke-width="2"/><path d="M150 164 L150 178" stroke="var(--line)" stroke-width="2"/></svg>',
+ '<svg viewBox="0 0 300 190"><rect x="20" y="100" width="260" height="72" fill="#3b82c4" opacity=".28"/><path d="M20 100 L280 100" stroke="var(--ink)" stroke-width="3"/><path d="M150 18 L150 172" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5"/><path d="M84 26 L150 100 L132 172" stroke="var(--warn)" stroke-width="4" stroke-linecap="round"/><path d="M126 62 A44 44 0 0 1 150 100" stroke="var(--teal)" stroke-width="2" fill="none"/><path d="M150 100 A34 34 0 0 1 140 130" stroke="var(--teal)" stroke-width="2" fill="none"/><text x="52" y="52" font-size="16" font-weight="700" fill="var(--ink)">n₁</text><text x="238" y="140" font-size="16" font-weight="700" fill="var(--ink)">n₂</text><text x="96" y="86" font-size="14" font-weight="700" fill="var(--teal)">θ₁</text><text x="162" y="140" font-size="14" font-weight="700" fill="var(--teal)">θ₂</text></svg>',
+ '<svg viewBox="0 0 300 190"><path d="M150 28 L150 162" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5"/><path d="M138 34 Q168 95 138 156 Q108 95 138 34 Z" fill="#3b82c4" opacity=".3" stroke="var(--teal)" stroke-width="2"/><path d="M28 58 L136 58 L252 84" stroke="var(--warn)" stroke-width="3" fill="none"/><path d="M28 95 L138 95 L252 95" stroke="var(--warn)" stroke-width="3" fill="none"/><path d="M28 132 L136 132 L252 106" stroke="var(--warn)" stroke-width="3" fill="none"/><circle cx="252" cy="95" r="5" fill="#c2410c"/><path d="M246 76 L254 84 L246 92 M246 98 L254 106 L246 114" stroke="#c2410c" stroke-width="2" fill="none" opacity="0"/></svg>'],
+ cap:[["Baghdad, 984","بغداد، 984"],["The bending ray, drawn and measured","الشعاع المنحني، مرسوماً ومقاساً"],["Designing the perfect lens","تصميم العدسة التامة"]],
+ en:{title:"The Baghdad Diagram, Six Centuries Early", teaser:"Baghdad, 984: the law of refraction, written six centuries before Snell.",
+  body:"In Baghdad in the year 984, the mathematician Ibn Sahl wrote a treatise called On Burning Mirrors and Lenses, about focusing sunlight and bending light by design. Inside it, more than six centuries before Snell and Descartes published the law of refraction in Europe, Ibn Sahl drew a ray bending as it crosses into a denser medium and stated the rule we now call Snell's law, then used it to design a lens that focuses light to a perfect point. His manuscript slept in libraries for a thousand years, until the historian Roshdi Rashed edited it and brought it to wide attention in the 1990s. The law itself is one line, n₁ sinθ₁ = n₂ sinθ₂, but who found it first matters: the scholars of this region were writing the optics of lenses when much of the world had none. Every refraction calculation in this lecture descends from a diagram drawn in tenth-century Baghdad.",
+  physics:"Ibn Sahl's construction keeps the ratio of the sines of the two angles constant at an interface, exactly Snell's law as you use it in this lecture's Refraction Lab. He then ran the law backwards, designing the lens surface from the ray path he wanted, the ancestor of all optical design.",
+  takeaway:"Snell's law was drawn in Baghdad in 984; the students of this region are heirs to the optics they study."},
+ ar:{title:"رسم بغداد، قبل أوانه بستة قرون", teaser:"بغداد، 984: قانون الانكسار مكتوباً قبل سنيل بستة قرون.",
+  body:"في بغداد عام 984 كتب الرياضي ابن سهل رسالة بعنوان في المرايا المحرقة والعدسات، عن تركيز ضوء الشمس وثني الضوء بالتصميم. وداخلها، قبل أن ينشر سنيل وديكارت قانون الانكسار في أوروبا بأكثر من ستة قرون، رسم ابن سهل شعاعاً ينحني وهو يعبر إلى وسط أكثف، وذكر القاعدة التي نسمّيها اليوم قانون سنيل، ثم استخدمها ليصمّم عدسة تركّز الضوء في نقطة تامة. ونامت مخطوطته في المكتبات ألف عام، حتى حقّقها المؤرخ رشدي راشد ولفت إليها الأنظار على نطاق واسع في تسعينيات القرن العشرين. والقانون نفسه سطر واحد، n₁ sinθ₁ = n₂ sinθ₂، لكن معرفة من وجده أولاً مهمة: فقد كان علماء هذه المنطقة يكتبون بصريات العدسات حين لم يكن لدى أكثر العالم شيء منها. وكل حساب انكسار في هذه المحاضرة ينحدر من رسم رُسم في بغداد القرن العاشر. وكان ابن سهل يعمل في عصر ازدهار علمي كبير، ترجم فيه علماء المنطقة تراث اليونان ثم تجاوزوه بإضافاتهم الخاصة في البصريات والفلك والرياضيات.",
+  physics:"يبقي إنشاء ابن سهل نسبة جيبَي الزاويتين ثابتة عند السطح الفاصل، وهو قانون سنيل بالضبط كما تستخدمه في معمل الانكسار بهذه المحاضرة. ثم شغّل القانون بالعكس، فصمّم سطح العدسة انطلاقاً من مسار الشعاع الذي يريده، وهو سلف كل تصميم بصري.",
+  takeaway:"قانون سنيل رُسم في بغداد عام 984؛ وطلاب هذه المنطقة ورثة للبصريات التي يدرسونها."}}
+};
+
+function storyLoc(n){ var S = STORIES[n]; return LANG === 'ar' ? S.ar : S.en; }
+function renderStories(){
+  var host = document.getElementById('stories-body');
+  if(!host) return;
+  host.innerHTML = LECTURES.map(function(L){
+    var S = STORIES[L.n], loc = storyLoc(L.n);
+    return '<button class="story-card" data-story="' + L.n + '"><span class="thumb" style="display:block">' + S.panels[0] + '</span>'
+      + '<span class="pad" style="display:block"><span class="chip">' + lecLabel(L.n) + '</span>'
+      + '<h3>' + loc.title + '</h3><p>' + loc.teaser + '</p>'
+      + '<span class="go">' + t('readStory') + ' ←</span></span></button>';
+  }).join('');
+}
+function buildStory(n){
+  var v = document.getElementById('view-story');
+  var S = STORIES[n], loc = storyLoc(n), L = LECTURES[n - 1];
+  var comic = S.panels.map(function(p, i){
+    return '<figure>' + p + '<figcaption>' + (LANG === 'ar' ? S.cap[i][1] : S.cap[i][0]) + '</figcaption></figure>';
+  }).join('');
+  var prev = n > 1 ? '<button class="btn ghost" data-story="' + (n - 1) + '">' + (LANG === 'ar' ? 'القصة السابقة' : 'Previous story') + '</button>' : '';
+  var next = n < 7 ? '<button class="btn" data-story="' + (n + 1) + '">' + (LANG === 'ar' ? 'القصة التالية' : 'Next story') + '</button>' : '';
+  v.innerHTML = '<button class="backbtn" data-go="stories">← ' + t('backStories') + '</button>'
+    + '<div style="margin-top:.6rem"><span class="chip">' + lecLabel(n) + ' · ' + lecTitle(L) + '</span></div>'
+    + '<h1 class="screen-h" style="margin-top:.4rem">' + loc.title + '</h1>'
+    + '<div class="comic">' + comic + '</div>'
+    + '<div class="story-body"><p>' + loc.body + '</p></div>'
+    + '<div class="story-physics"><h3>' + t('storyPhysics') + '</h3><p style="margin:0">' + loc.physics + '</p></div>'
+    + '<p class="story-takeaway"><span>' + t('storyTakeaway') + ':</span> ' + loc.takeaway + '</p>'
+    + '<div class="prevnext">' + prev + '<span class="sp"></span>' + next + '</div>';
+}
 
 /* ===== Theme + shell string overrides (standing-standard rebuild) ===== */
 STR.en.navLectures = "Lectures";   STR.ar.navLectures = "المحاضرات";
@@ -1276,9 +1535,10 @@ function applyLang(){
   syncLangToggle();
   if(typeof syncThemeBtn === 'function') syncThemeBtn();
   applyStaticI18n();
-  renderHome(); renderSyllabus(); renderFM();
+  renderHome(); renderSyllabus(); renderFM(); renderStories();
   if(typeof curView !== 'undefined' && curView.name === 'lecture'){ stopSims(); buildLecture(curView.lec); startSims(curView.lec); }
   if(typeof curView !== 'undefined' && curView.name === 'oral'){ renderOral(); }
+  if(typeof curView !== 'undefined' && curView.name === 'story'){ buildStory(curView.lec); }
 }
 function setLang(l){
   if(l !== 'ar' && l !== 'en') return;
@@ -1378,16 +1638,20 @@ function show(name, lecN){
   if(name === 'lecture'){ buildLecture(lecN); id = 'view-lecture'; }
   if(name === 'oral'){ renderOral(); }
   document.getElementById(id).classList.add('on');
-  var key = (name === 'lecture') ? '' : name;
+  var key = (name === 'lecture') ? '' : (name === 'story' ? 'stories' : name);
   document.querySelectorAll('nav.main button, nav.bottom button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-go') === key); });
   window.scrollTo(0,0);
   if(name === 'lecture'){ startSims(lecN); }
+  if(name === 'story'){ buildStory(lecN); }
   if(name === 'home'){ heroCtl = startHero(); }
 }
 
 document.addEventListener('click', function(e){
   var g = e.target.closest('[data-go]'); if(g){ show(g.getAttribute('data-go')); return; }
   var l = e.target.closest('[data-lecture]'); if(l){ show('lecture', parseInt(l.getAttribute('data-lecture'),10)); }
+});
+document.addEventListener('click', function(e){
+  var s = e.target.closest('[data-story]'); if(s){ show('story', parseInt(s.getAttribute('data-story'), 10)); }
 });
 
 /* ================= HERO ANIMATION ================= */
@@ -1430,10 +1694,15 @@ function simPanelHtml(d, i, total, n){
   var title = loc ? loc.title : d.title;
   var purpose = loc ? loc.purpose : d.purpose;
   var notice = loc ? loc.notice : d.notice;
+  var hasPreset = !!(SIM_PRESETS[n] && SIM_PRESETS[n][i]);
+  var happen = happenOf(n, i);
   return '<div class="sim-head"><span class="sim-chip">'+simOf(i + 1, total)+'</span><h3>'+title+'</h3><p>'+purpose+'</p>'
-    + '<div class="sim-actions"><button class="mini-btn" data-act="pause">'+t('pause')+'</button><button class="mini-btn" data-act="reset">'+t('reset')+'</button></div></div>'
+    + '<div class="sim-actions"><button class="mini-btn" data-act="pause">'+t('pause')+'</button><button class="mini-btn" data-act="reset">'+t('reset')+'</button>'
+    + (hasPreset ? '<button class="mini-btn" data-act="preset">'+t('presetBtn')+'</button>' : '') + '</div></div>'
     + '<canvas class="'+(d.tall ? 'tall' : '')+'" aria-label="'+title+'"></canvas>'
+    + (happen ? '<p class="happen"><b>'+t('whatHappen')+'</b> '+happen+'</p>' : '')
     + '<div class="controls">'+d.controls+'</div>'
+    + '<div class="preset-note" data-r="presetnote" hidden></div>'
     + '<p class="notice"><b>'+t('whatNotice')+'</b> '+notice+'</p>';
 }
 function buildLecture(n){
@@ -1489,6 +1758,8 @@ function wireSimPanel(panel, def, i, total, n){
     panel.innerHTML = simPanelHtml(def, i, total, n);
     wireSimPanel(panel, def, i, total, n);
   });
+  var xb = panel.querySelector('[data-act="preset"]');
+  if(xb) xb.addEventListener('click', function(){ applyPreset(panel, n, i); });
 }
 function startSims(n){
   var defs = SIMS[n];
@@ -1711,6 +1982,7 @@ var SIMS = {
     });
     cv.addEventListener('pointerup', function(){ drag = null; });
     $(panel,'swap').addEventListener('click', function(){ var t = {x:A.x, y:A.y}; A.x=B.x; A.y=B.y; B.x=t.x; B.y=t.y; render(); });
+    panel.addEventListener('dm-vec-preset', function(e){ if(e.detail){ A = {x:e.detail[0][0], y:e.detail[0][1]}; B = {x:e.detail[1][0], y:e.detail[1][1]}; render(); } });
     $(panel,'rand').addEventListener('click', function(){
       function rv(){ return {x:Math.round((Math.random()*8-4)*2)/2, y:Math.round((Math.random()*5-2.5)*2)/2}; }
       A = rv(); B = rv(); render();

@@ -1889,7 +1889,7 @@ var SIMS = {
       var dirx = Math.cos(th), diry = -Math.sin(th);
       var s = (sPx===undefined) ? 52 : sPx;
       var bx = G.P1.x - dirx*s, by = G.P1.y - diry*s;
-      var nx = Math.sin(th), ny = -Math.cos(th);
+      var nx = -Math.sin(th), ny = -Math.cos(th);
       var cxp = bx + nx*15, cyp = by + ny*15;
       ctx.save(); ctx.translate(bx, by); ctx.rotate(-th);
       ctx.fillStyle = cssVar('--teal'); ctx.strokeStyle = cssVar('--navy-2'); ctx.lineWidth = 1.6;
@@ -2270,7 +2270,7 @@ var SIMS = {
     function build(k){
       var N = 240, Vs = [], Ps = [], cum = [0];
       for(var i=0;i<=N;i++){ var s = pathAt(k, i/N); Vs.push(s[0]); Ps.push(s[1]); }
-      for(var j=1;j<=N;j++) cum.push(cum[j-1] + Ps[j]*(Vs[j]-Vs[j-1]));
+      for(var j=1;j<=N;j++) cum.push(cum[j-1] + 0.5*(Ps[j]+Ps[j-1])*(Vs[j]-Vs[j-1]));
       var labels = {
         isobaric:'400 J · W = P ΔV',
         isothermal:'274 J · W = nRT ln(V2/V1)',
@@ -2834,7 +2834,9 @@ var SIMS = {
       var dy = lam*1e-6*Lmm/dmm;
       setT(panel,'dy',fmt(dy,2)+' mm');
       setT(panel,'col',LSTR(colorName(lam))+' ('+lam+' nm)');
-      setT(panel,'count',''+(2*Math.floor(12/dy)+1));
+      var mMax = Math.floor(12/dy), cnt = 0;
+      for(var mm=-mMax; mm<=mMax; mm++){ if(mm !== 0 && mm % 4 === 0) continue; cnt++; }
+      setT(panel,'count',''+cnt);
       ctx.clearRect(0,0,w,h);
       var rgb = waveRGB(lam), colCss = 'rgb('+rgb[0]+','+rgb[1]+','+rgb[2]+')';
       /* schematic */
@@ -2954,8 +2956,7 @@ var SIMS = {
         /* the chief ray runs straight through the centre */
         var slopeC = (cy - tipY)/(cx - ox);
         seg(ox, tipY, edgeR, tipY + slopeC*(edgeR - ox), C2);
-        var yL3 = tipY + ((cy - tipY)/(cx - f*sc - ox)) * (cx - ox);
-        seg(ox, tipY, cx - f*sc, cy, C3); seg(cx - f*sc, cy, cx, yL3, C3); seg(cx, yL3, edgeR, yL3, C3);
+        seg(ox, tipY, cx - f*sc, cy, C3, true);
         setT(panel,'di','at infinity');
         setT(panel,'mag','—');
         setT(panel,'type','Object at F: rays leave parallel, no image forms');
